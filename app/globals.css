@@ -65,7 +65,8 @@
   --secondary: #e8e8e1;
   --secondary-foreground: #1a1c17;
   --muted: #e8e8e1;
-  --muted-foreground: #5c6054;
+  /* Stronger than #5c6054 so body/secondary copy stays readable on light surfaces */
+  --muted-foreground: #4a4e43;
   --accent: #e8e8e1;
   --accent-foreground: #1a1c17;
   --destructive: oklch(0.55 0.2 25);
@@ -104,7 +105,7 @@
   --secondary: #24271f;
   --secondary-foreground: #f0f0ea;
   --muted: #24271f;
-  --muted-foreground: #a3a897;
+  --muted-foreground: #b7bca8;
   --accent: #24271f;
   --accent-foreground: #f0f0ea;
   --destructive: oklch(0.65 0.18 25);
@@ -139,6 +140,7 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    --header-offset: 0px;
   }
   h1,
   h2,

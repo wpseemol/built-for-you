@@ -40,11 +40,11 @@ export function ServicesMegaMenu({
   return (
     <div
       className={cn(
-        "border-t border-border bg-white shadow-[0_24px_60px_rgba(15,23,42,0.12)] dark:bg-card",
+        "border-t border-border bg-card text-card-foreground shadow-[0_24px_60px_rgba(15,23,42,0.12)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)]",
         className
       )}
     >
-      <div className="mx-auto grid max-w-300 gap-0 lg:grid-cols-[1fr_1fr_1fr_0.85fr]">
+      <div className="mx-auto grid max-w-300 gap-0 lg:grid-cols-[1fr_1fr_1fr_0.9fr]">
         {site.megaMenu.map((group, index) => (
           <div
             key={group.id}
@@ -55,8 +55,7 @@ export function ServicesMegaMenu({
             )}
           >
             <div className="flex items-start gap-3">
-              <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#e8f0ff] p-2.5 dark:bg-white/10">
-                {/* Local SVGs from public/images — keep unoptimized */}
+              <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary p-2.5">
                 <Image
                   src={group.icon}
                   alt=""
@@ -66,16 +65,11 @@ export function ServicesMegaMenu({
                   className="object-contain"
                 />
               </div>
-              <div>
-                <p
-                  className="text-xl font-semibold tracking-tight"
-                  style={{
-                    fontFamily: "var(--font-serif), ui-serif, Georgia, serif",
-                  }}
-                >
+              <div className="min-w-0 pt-0.5">
+                <p className="font-heading text-xl font-semibold tracking-tight text-foreground">
                   {group.title}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">
                   {group.description}
                 </p>
               </div>
@@ -89,10 +83,13 @@ export function ServicesMegaMenu({
                     <a
                       href={`#${link.id}`}
                       onClick={onNavigate}
-                      className="group flex items-center gap-3 border-b border-border/80 py-3 text-sm text-foreground/85 transition-colors last:border-b-0 hover:text-[#2f6bff]"
+                      className="group flex items-center gap-3 border-b border-border py-3.5 text-sm font-medium text-foreground transition-colors last:border-b-0 hover:text-foreground"
                     >
-                      <Icon className="size-4 shrink-0 text-foreground/55 transition-colors group-hover:text-[#2f6bff]" />
-                      <span>{link.label}</span>
+                      <Icon
+                        className="size-4 shrink-0 text-foreground/70 transition-colors group-hover:text-foreground"
+                        aria-hidden
+                      />
+                      <span className="leading-none">{link.label}</span>
                     </a>
                   </li>
                 );
@@ -101,8 +98,8 @@ export function ServicesMegaMenu({
           </div>
         ))}
 
-        <div className="bg-[#f6f7f9] p-6 sm:p-7 dark:bg-white/5">
-          <p className="font-heading text-2xl font-semibold tracking-tight">
+        <div className="bg-secondary p-6 sm:p-7">
+          <p className="font-heading text-2xl font-semibold tracking-tight text-foreground">
             Still deciding?
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -114,16 +111,16 @@ export function ServicesMegaMenu({
             onClick={onNavigate}
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-11 rounded-full bg-foreground px-5 text-background hover:bg-foreground/90"
+              "mt-6 h-11 rounded-full bg-foreground px-5 font-medium text-background hover:bg-foreground/90"
             )}
           >
             Book a 30-minute call
           </a>
-          <p className="mt-5 text-xs text-muted-foreground">
+          <p className="mt-5 text-sm text-foreground/75">
             Or email{" "}
             <a
               href={`mailto:${site.email}`}
-              className="underline-offset-2 hover:underline"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
             >
               {site.email}
             </a>

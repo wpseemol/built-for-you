@@ -131,8 +131,8 @@ export function ServicesSection() {
     const ctx = gsap.context(() => {
       triggerRef.current = ScrollTrigger.create({
         trigger: pin,
-        start: "top top+=72",
-        end: () => `+=${steps * window.innerHeight * 0.55}`,
+        start: "top top",
+        end: () => `+=${steps * window.innerHeight * 0.5}`,
         pin: true,
         scrub: true,
         anticipatePin: 1,
@@ -209,25 +209,26 @@ export function ServicesSection() {
     >
       <div
         ref={pinRef}
-        className="mx-auto flex min-h-svh w-full max-w-300 flex-col justify-center px-5 py-16 sm:px-8 sm:py-20"
+        className="mx-auto flex h-svh w-full max-w-300 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8"
+        style={{ paddingTop: "max(1.25rem, var(--header-offset, 0px))" }}
       >
-        <div data-reveal className="max-w-2xl">
-          <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">
+        <div data-reveal className="max-w-2xl shrink-0">
+          <p className="text-xs font-medium tracking-[0.2em] text-foreground/65 uppercase dark:text-brand">
             Services
           </p>
-          <h2 className="mt-3 font-heading text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.05] font-semibold">
+          <h2 className="mt-2 font-heading text-[clamp(1.7rem,4vw,2.8rem)] leading-[1.05] font-semibold text-foreground">
             Seven ways we help brands grow.
           </h2>
-          <div data-line className="lime-rule mt-6 h-1 w-24 origin-left" />
-          <p className="mt-4 text-sm text-muted-foreground sm:text-base">
+          <div data-line className="lime-rule mt-4 h-1 w-24 origin-left" />
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             Scroll to slide through each service — image and copy animate in.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+        <div className="mt-6 grid min-h-0 flex-1 items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           <div
             ref={listRef}
-            className="divide-y divide-border border-y border-border max-lg:max-h-none lg:max-h-[min(70vh,560px)] lg:overflow-y-auto lg:pr-2"
+            className="divide-y divide-border border-y border-border max-lg:max-h-none lg:max-h-[min(58vh,480px)] lg:overflow-y-auto lg:pr-2"
           >
             {site.services.map((service, i) => (
               <button
@@ -240,21 +241,21 @@ export function ServicesSection() {
                   if (window.innerWidth < 1024) goTo(i);
                 }}
                 className={cn(
-                  "flex w-full items-start gap-4 py-5 text-left transition-colors",
+                  "flex w-full items-start gap-4 border-l-2 py-5 pl-3 text-left transition-colors",
                   index === i
-                    ? "text-foreground"
-                    : "text-foreground/45 hover:text-foreground"
+                    ? "border-brand text-foreground"
+                    : "border-transparent text-foreground/70 hover:text-foreground"
                 )}
               >
-                <span className="pt-1 font-mono text-xs text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span
                   className={cn(
-                    "block font-heading text-xl font-semibold tracking-tight md:text-2xl",
-                    index === i && "text-[#2f6bff]"
+                    "pt-1 font-mono text-xs",
+                    index === i ? "text-foreground/70" : "text-muted-foreground"
                   )}
                 >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="block font-heading text-xl font-semibold tracking-tight text-inherit md:text-2xl">
                   {service.title}
                 </span>
               </button>
@@ -262,11 +263,11 @@ export function ServicesSection() {
           </div>
 
           {current ? (
-            <div className="overflow-hidden border border-border bg-white shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#1c1f18] dark:shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+            <div className="overflow-hidden border border-border bg-card text-card-foreground shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:border-white/12 dark:shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
               <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
                 <div
                   ref={imageRef}
-                  className="relative min-h-55 bg-[#eef3ff] dark:bg-[#10120e] sm:min-h-90"
+                  className="relative min-h-44 bg-muted sm:min-h-70 lg:min-h-full"
                 >
                   <Image
                     key={current.image}
@@ -281,23 +282,17 @@ export function ServicesSection() {
 
                 <div ref={panelRef} className="p-6 sm:p-7">
                   <div className="flex items-start gap-3">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#e8f0ff] dark:bg-[#2f6bff]/15">
-                      <Icon className="size-5 text-[#2f6bff]" />
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
+                      <Icon className="size-5 text-foreground" />
                     </div>
                     <div>
                       <p
                         data-panel-item
-                        className="text-xs tracking-[0.16em] text-[#2f6bff] uppercase"
+                        className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase"
                       >
                         Included work
                       </p>
-                      <h3
-                        className="mt-1 text-2xl font-semibold tracking-tight"
-                        style={{
-                          fontFamily:
-                            "var(--font-serif), ui-serif, Georgia, serif",
-                        }}
-                      >
+                      <h3 className="mt-1 font-heading text-2xl font-semibold tracking-tight text-foreground">
                         <TypeChars
                           text={current.title}
                           replayKey={current.id}
@@ -315,9 +310,9 @@ export function ServicesSection() {
                   <ul className="mt-5">
                     {current.items.map((item) => (
                       <li key={`${current.id}-${item}`} data-panel-item>
-                        <div className="flex items-center gap-3 border-b border-border/80 py-3 text-sm text-foreground/85 last:border-b-0 dark:border-white/10">
-                          <Icon className="size-4 shrink-0 text-foreground/50" />
-                          <span>{item}</span>
+                        <div className="flex items-center gap-3 border-b border-border py-3 text-sm text-foreground last:border-b-0">
+                          <Icon className="size-4 shrink-0 text-foreground/65" />
+                          <span className="font-medium">{item}</span>
                         </div>
                       </li>
                     ))}

@@ -19,7 +19,9 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastY = useRef(0);
 
   const openServices = () => {
     if (closeTimer.current) {
@@ -43,6 +45,35 @@ export function SiteHeader() {
   };
 
   useEffect(() => {
+    lastY.current = window.scrollY;
+
+    const setHeaderOffset = (isHidden: boolean) => {
+      document.documentElement.style.setProperty(
+        "--header-offset",
+        isHidden ? "0px" : "4.5rem"
+      );
+    };
+    setHeaderOffset(false);
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+
+      if (y < 24) {
+        setHidden(false);
+        setHeaderOffset(false);
+      } else if (delta > 6) {
+        setHidden(true);
+        setHeaderOffset(true);
+        setServicesOpen(false);
+      } else if (delta < -6) {
+        setHidden(false);
+        setHeaderOffset(false);
+      }
+
+      lastY.current = y;
+    };
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeServices();
     };
@@ -51,18 +82,25 @@ export function SiteHeader() {
       const header = document.querySelector("header");
       if (header && target && !header.contains(target)) closeServices();
     };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointerDown);
     return () => {
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onPointerDown);
+      document.documentElement.style.removeProperty("--header-offset");
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-black/90"
+      className={cn(
+        "sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-md transition-transform duration-300 ease-out dark:border-white/10 dark:bg-black/90",
+        hidden ? "-translate-y-full" : "translate-y-0"
+      )}
       onMouseLeave={scheduleCloseServices}
     >
       <div className="relative mx-auto flex h-18 w-full max-w-300 items-center justify-between gap-4 px-5 sm:px-8">
@@ -80,9 +118,9 @@ export function SiteHeader() {
           <button
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 text-sm transition-colors",
+              "inline-flex items-center gap-1 text-sm font-medium transition-colors",
               servicesOpen
-                ? "text-[#2f6bff]"
+                ? "text-foreground"
                 : "text-foreground/80 hover:text-foreground"
             )}
             aria-expanded={servicesOpen}
