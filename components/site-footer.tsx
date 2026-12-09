@@ -14,7 +14,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <p className="text-[11px] tracking-[0.18em] text-paper/45 uppercase">
+          <p className="text-xs tracking-[0.18em] text-paper/45 uppercase">
             Navigate
           </p>
           <ul className="mt-4 space-y-2.5">
@@ -28,7 +28,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-[11px] tracking-[0.18em] text-paper/45 uppercase">
+          <p className="text-xs tracking-[0.18em] text-paper/45 uppercase">
             Contact
           </p>
           <ul className="mt-4 space-y-2.5 text-sm text-paper/80">

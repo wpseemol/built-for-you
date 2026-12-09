@@ -187,7 +187,7 @@
     @apply px-5 sm:px-8 lg:px-10;
   }
   .section-max {
-    @apply mx-auto w-full max-w-[1180px];
+    @apply mx-auto w-full max-w-295;
   }
   .hairline {
     @apply border-border;

@@ -42,13 +42,13 @@ export function HeroSection() {
       ref={root}
       className="relative overflow-hidden bg-white dark:bg-black"
     >
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-16 lg:pb-24">
-        <div data-hero-copy className="max-w-[640px]">
+      <div className="mx-auto grid w-full max-w-300 items-center gap-10 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-16 lg:pb-24">
+        <div data-hero-copy className="max-w-160">
           <h1 className="font-heading text-[clamp(2.15rem,4.6vw,3.65rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-foreground">
             {site.hero.headline}
           </h1>
 
-          <p className="mt-5 max-w-[500px] text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-5 max-w-125 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {site.name} is a creative digital agency blending design, video,
             marketing, and technology to help brands grow —{" "}
             <span className="text-foreground/80">{site.tagline}</span>
@@ -59,7 +59,7 @@ export function HeroSection() {
               href="#contact"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-foreground px-6 text-[14px] text-background hover:bg-foreground/90"
+                "h-12 rounded-full bg-foreground px-6 text-sm text-background hover:bg-foreground/90"
               )}
             >
               Schedule a Call With Us
@@ -96,7 +96,7 @@ export function HeroSection() {
                   </span>
                   <span className="flex gap-0.5 text-[#e11d48]" aria-hidden>
                     {"★★★★★".split("").map((star, i) => (
-                      <span key={i} className="text-[11px] leading-none">
+                      <span key={i} className="text-xs leading-none">
                         {star}
                       </span>
                     ))}
@@ -133,10 +133,10 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="relative lg:justify-self-end lg:w-full lg:max-w-[540px]">
+        <div className="relative lg:justify-self-end lg:w-full lg:max-w-135">
           <div
             data-hero-float
-            className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] bg-[#eef2f8] dark:bg-[#151710]"
+            className="relative aspect-5/4 overflow-hidden rounded-3xl bg-[#eef2f8] dark:bg-[#151710]"
           >
             <Image
               src={images.heroVisual}

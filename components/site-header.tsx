@@ -65,13 +65,13 @@ export function SiteHeader() {
       className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-black/90"
       onMouseLeave={scheduleCloseServices}
     >
-      <div className="relative mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="relative mx-auto flex h-18 w-full max-w-300 items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
           className="inline-flex items-center border border-foreground px-2.5 py-1.5"
           onMouseEnter={closeServices}
         >
-          <span className="font-heading text-[15px] font-semibold tracking-tight lowercase">
+          <span className="font-heading text-sm font-semibold tracking-tight lowercase">
             built for you
           </span>
         </Link>
@@ -80,7 +80,7 @@ export function SiteHeader() {
           <button
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 text-[14px] transition-colors",
+              "inline-flex items-center gap-1 text-sm transition-colors",
               servicesOpen
                 ? "text-[#2f6bff]"
                 : "text-foreground/80 hover:text-foreground"
@@ -104,7 +104,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[14px] text-foreground/80 transition-colors hover:text-foreground"
+                className="text-sm text-foreground/80 transition-colors hover:text-foreground"
                 onMouseEnter={closeServices}
               >
                 {item.label}
@@ -118,7 +118,7 @@ export function SiteHeader() {
             href="#contact"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "hidden h-10 rounded-full bg-[#2f6bff] px-5 text-[13px] font-medium text-white hover:bg-[#2f6bff]/90 sm:inline-flex"
+              "hidden h-10 rounded-full bg-[#2f6bff] px-5 text-xs font-medium text-white hover:bg-[#2f6bff]/90 sm:inline-flex"
             )}
           >
             Contact Us

@@ -11,7 +11,7 @@ export function ContactSection() {
     <section id="contact" className="bg-charcoal py-20 text-paper sm:py-28">
       <div className="section-max section-pad grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div data-reveal>
-          <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">
             Contact / Get a Quote
           </p>
           <h2 className="mt-3 font-heading text-[clamp(1.9rem,4vw,3.1rem)] font-semibold tracking-tight">

@@ -48,7 +48,7 @@ export function WorksSection() {
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
+            <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">
               Featured work
             </p>
             <h2 className="mt-3 font-heading text-[clamp(1.9rem,4.5vw,3.2rem)] font-semibold">
@@ -81,7 +81,7 @@ export function WorksSection() {
               />
               <div className="absolute inset-0 grid-noise opacity-30" />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="font-mono text-[11px] tracking-wider text-brand uppercase">
+                <p className="font-mono text-xs tracking-wider text-brand uppercase">
                   {String(i + 1).padStart(2, "0")} · {work.category}
                 </p>
                 <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight">

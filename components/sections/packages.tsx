@@ -7,7 +7,7 @@ export function PackagesSection() {
     <section id="packages" className="bg-background py-20 sm:py-28">
       <div className="section-max section-pad">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Pricing / Packages
           </p>
           <h2 className="mt-3 font-heading text-[clamp(1.9rem,4vw,3rem)] font-semibold">
@@ -30,11 +30,11 @@ export function PackagesSection() {
               )}
             >
               {pack.featured ? (
-                <p className="text-[11px] tracking-[0.16em] text-brand uppercase">
+                <p className="text-xs tracking-[0.16em] text-brand uppercase">
                   Most chosen
                 </p>
               ) : (
-                <p className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
                   Package
                 </p>
               )}

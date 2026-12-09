@@ -44,7 +44,7 @@ export function ServicesMegaMenu({
         className
       )}
     >
-      <div className="mx-auto grid max-w-[1200px] gap-0 lg:grid-cols-[1fr_1fr_1fr_0.85fr]">
+      <div className="mx-auto grid max-w-300 gap-0 lg:grid-cols-[1fr_1fr_1fr_0.85fr]">
         {site.megaMenu.map((group, index) => (
           <div
             key={group.id}

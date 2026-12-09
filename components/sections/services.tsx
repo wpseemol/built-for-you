@@ -209,10 +209,10 @@ export function ServicesSection() {
     >
       <div
         ref={pinRef}
-        className="mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-center px-5 py-16 sm:px-8 sm:py-20"
+        className="mx-auto flex min-h-svh w-full max-w-300 flex-col justify-center px-5 py-16 sm:px-8 sm:py-20"
       >
         <div data-reveal className="max-w-2xl">
-          <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">
             Services
           </p>
           <h2 className="mt-3 font-heading text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.05] font-semibold">
@@ -266,7 +266,7 @@ export function ServicesSection() {
               <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
                 <div
                   ref={imageRef}
-                  className="relative min-h-[220px] bg-[#eef3ff] dark:bg-[#10120e] sm:min-h-[360px]"
+                  className="relative min-h-55 bg-[#eef3ff] dark:bg-[#10120e] sm:min-h-90"
                 >
                   <Image
                     key={current.image}
@@ -287,7 +287,7 @@ export function ServicesSection() {
                     <div>
                       <p
                         data-panel-item
-                        className="text-[11px] tracking-[0.16em] text-[#2f6bff] uppercase"
+                        className="text-xs tracking-[0.16em] text-[#2f6bff] uppercase"
                       >
                         Included work
                       </p>

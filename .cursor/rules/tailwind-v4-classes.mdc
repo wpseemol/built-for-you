@@ -1,0 +1,41 @@
+---
+description: Always use Tailwind CSS v4 canonical utility classes (no redundant arbitrary values)
+alwaysApply: true
+---
+
+# Tailwind v4 class style
+
+Prefer Tailwind’s latest generated utilities over arbitrary `[…]` values whenever a warning or scale match exists.
+
+## Spacing / size math
+
+Theme `--spacing` is `0.25rem` (4px). Convert pixels: `Npx / 4 = utility number`.
+
+| Avoid | Use |
+| --- | --- |
+| `max-w-[1200px]` | `max-w-300` |
+| `max-w-[1180px]` | `max-w-295` |
+| `max-w-[640px]` | `max-w-160` |
+| `max-w-[500px]` | `max-w-125` |
+| `max-w-[540px]` | `max-w-135` |
+| `h-[72px]` | `h-18` |
+| `min-h-[220px]` | `min-h-55` |
+| `min-h-[360px]` | `min-h-90` |
+| `min-h-[100svh]` | `min-h-svh` |
+
+## Other common swaps
+
+| Avoid | Use |
+| --- | --- |
+| `aspect-[5/4]` | `aspect-5/4` |
+| `rounded-[1.5rem]` | `rounded-3xl` |
+| `text-[14px]` / `text-[15px]` | `text-sm` |
+| `text-[11px]` / `text-[13px]` | `text-xs` |
+
+## When arbitrary values are OK
+
+Keep `[…]` only when there is **no** scale utility: complex clamps (`text-[clamp(…)]`), one-off brand hex if not in theme, multi-stop shadows, fractional grid templates.
+
+## Habit
+
+Before writing a new class, check whether Tailwind already ships a named utility for that length. Do not reintroduce `max-w-[1200px]`-style sizes in this repo.

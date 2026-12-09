@@ -3,9 +3,9 @@ import { site } from "@/lib/site";
 export function ProcessSection() {
   return (
     <section id="process" className="bg-charcoal text-paper">
-      <div className="section-max section-pad flex min-h-[100svh] flex-col justify-center py-16">
+      <div className="section-max section-pad flex min-h-svh flex-col justify-center py-16">
         <div data-reveal>
-          <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">
             Our process
           </p>
           <h2 className="mt-3 max-w-xl font-heading text-[clamp(1.9rem,4vw,3rem)] font-semibold">

@@ -6,7 +6,7 @@ export function WhySection() {
       <div className="section-max section-pad">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div data-reveal>
-            <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
               Why choose us
             </p>
             <h2 className="mt-3 font-heading text-[clamp(1.9rem,4vw,3rem)] font-semibold tracking-tight">
