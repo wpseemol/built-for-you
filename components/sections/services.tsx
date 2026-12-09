@@ -50,8 +50,10 @@ function TypeChars({
     const chars = el.querySelectorAll<HTMLElement>("[data-char]");
     if (!chars.length) return;
 
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
     if (
       first.current ||
+      !desktop ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       first.current = false;
@@ -111,7 +113,16 @@ export function ServicesSection() {
 
   const syncListOverflow = () => {
     const el = listRef.current;
-    if (!el) return;
+    if (!el) {
+      setCanUp(false);
+      setCanDown(false);
+      return;
+    }
+    if (window.innerWidth < 1024) {
+      setCanUp(false);
+      setCanDown(false);
+      return;
+    }
     const max = el.scrollHeight - el.clientHeight;
     setCanUp(el.scrollTop > 2);
     setCanDown(el.scrollTop < max - 2);
@@ -129,7 +140,7 @@ export function ServicesSection() {
       indexRef.current = clamped;
       setIndex(clamped);
     }
-    if (syncScroll && triggerRef.current) {
+    if (syncScroll && triggerRef.current && window.innerWidth >= 1024) {
       const st = triggerRef.current;
       const steps = site.services.length;
       const progress = (clamped + 0.5) / steps;
@@ -143,10 +154,10 @@ export function ServicesSection() {
     const section = sectionRef.current;
     if (!pin || !section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.innerWidth < 1024) return;
 
-    const steps = site.services.length;
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      const steps = site.services.length;
       triggerRef.current = ScrollTrigger.create({
         trigger: pin,
         start: "top top",
@@ -163,12 +174,14 @@ export function ServicesSection() {
           goTo(next);
         },
       });
-    }, section);
 
-    return () => {
-      triggerRef.current = null;
-      ctx.revert();
-    };
+      return () => {
+        triggerRef.current?.kill();
+        triggerRef.current = null;
+      };
+    });
+
+    return () => mm.revert();
   }, []);
 
   useEffect(() => {
@@ -196,7 +209,11 @@ export function ServicesSection() {
       gsap.set([image, ...items], { clearProps: "all" });
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    if (
+      !desktop ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       restore();
       return;
     }
@@ -241,14 +258,16 @@ export function ServicesSection() {
       ref={sectionRef}
       className="border-t border-black/10 bg-[#ecece6] dark:border-white/15 dark:bg-[#24271f]"
     >
+      {/* Mobile: normal document flow. Desktop: pinned full-viewport slider. */}
       <div
         ref={pinRef}
-        className="mx-auto flex h-svh w-full max-w-300 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8"
+        className="mx-auto flex w-full max-w-300 flex-col px-5 py-16 sm:px-8 sm:py-20 lg:h-svh lg:justify-center lg:py-8"
         style={{
-          paddingTop: "max(1.25rem, var(--header-offset, 0.75rem))",
+          paddingTop:
+            "max(4rem, var(--header-offset, 0.75rem))",
         }}
       >
-        <div data-reveal className="max-w-2xl shrink-0">
+        <div data-reveal className="relative z-10 max-w-2xl shrink-0">
           <p className="text-xs font-medium tracking-[0.2em] text-foreground/65 uppercase dark:text-brand">
             Services
           </p>
@@ -257,12 +276,15 @@ export function ServicesSection() {
           </h2>
           <div data-line className="lime-rule mt-4 h-1 w-24 origin-left" />
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            Scroll to slide through each service — image and copy animate in.
+            <span className="lg:hidden">Tap a service to see what&apos;s included.</span>
+            <span className="hidden lg:inline">
+              Scroll to slide through each service — image and copy animate in.
+            </span>
           </p>
         </div>
 
-        <div className="mt-6 grid min-h-0 flex-1 items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          <div className="relative min-h-0">
+        <div className="relative z-10 mt-8 flex flex-col gap-8 lg:mt-6 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-8">
+          <div className="relative min-h-0 order-2 lg:order-1">
             {canUp ? (
               <button
                 type="button"
@@ -276,7 +298,7 @@ export function ServicesSection() {
 
             <div
               ref={listRef}
-              className="no-scrollbar divide-y divide-border border-y border-border max-lg:max-h-none lg:max-h-[min(52vh,440px)] lg:overflow-y-auto lg:pr-1"
+              className="no-scrollbar divide-y divide-border border-y border-border lg:max-h-[min(52vh,440px)] lg:overflow-y-auto lg:pr-1"
             >
               {site.services.map((service, i) => (
                 <button
@@ -285,11 +307,8 @@ export function ServicesSection() {
                   type="button"
                   data-service-id={service.id}
                   onClick={() => goTo(i, true)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth < 1024) goTo(i);
-                  }}
                   className={cn(
-                    "flex w-full items-start gap-4 border-l-2 py-5 pl-3 text-left transition-colors",
+                    "flex w-full items-start gap-4 border-l-2 py-4 pl-3 text-left transition-colors sm:py-5",
                     index === i
                       ? "border-brand text-foreground"
                       : "border-transparent text-foreground/70 hover:text-foreground"
@@ -305,7 +324,7 @@ export function ServicesSection() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="block font-heading text-xl font-semibold tracking-tight text-inherit md:text-2xl">
+                  <span className="block font-heading text-lg font-semibold tracking-tight text-inherit sm:text-xl md:text-2xl">
                     {service.title}
                   </span>
                 </button>
@@ -325,11 +344,11 @@ export function ServicesSection() {
           </div>
 
           {current ? (
-            <div className="overflow-hidden border border-border bg-card text-card-foreground shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:border-white/12 dark:shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
-              <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
+            <div className="order-1 overflow-hidden border border-border bg-card text-card-foreground shadow-[0_18px_50px_rgba(15,23,42,0.08)] lg:order-2 dark:border-white/12 dark:shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+              <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
                 <div
                   ref={imageRef}
-                  className="relative min-h-44 bg-muted sm:min-h-70 lg:min-h-full"
+                  className="relative aspect-[16/10] bg-muted lg:aspect-auto lg:min-h-70 lg:h-full"
                 >
                   <Image
                     key={current.image}
@@ -342,19 +361,19 @@ export function ServicesSection() {
                   />
                 </div>
 
-                <div ref={panelRef} className="p-6 sm:p-7">
+                <div ref={panelRef} className="p-5 sm:p-6 lg:p-7">
                   <div className="flex items-start gap-3">
                     <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
                       <Icon className="size-5 text-foreground" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p
                         data-panel-item
                         className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase"
                       >
                         Included work
                       </p>
-                      <h3 className="mt-1 font-heading text-2xl font-semibold tracking-tight text-foreground">
+                      <h3 className="mt-1 font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                         <TypeChars
                           text={current.title}
                           replayKey={current.id}
