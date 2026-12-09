@@ -1,10 +1,52 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/lib/site";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function WorksSection() {
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!pin || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.innerWidth < 900) return;
+
+    const ctx = gsap.context(() => {
+      const getScroll = () =>
+        Math.max(0, track.scrollWidth - pin.clientWidth);
+
+      gsap.to(track, {
+        x: () => -getScroll(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: pin,
+          start: "top top",
+          end: () => `+=${getScroll()}`,
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, pin);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="work" className="bg-charcoal text-paper">
       <div className="section-max section-pad pt-20 sm:pt-24">
-        <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          data-reveal
+          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
               Featured work
@@ -20,9 +62,12 @@ export function WorksSection() {
         </div>
       </div>
 
-      <div data-work-pin className="relative mt-10 overflow-hidden pb-16 sm:pb-20">
+      <div
+        ref={pinRef}
+        className="relative mt-10 overflow-hidden pb-16 sm:pb-20"
+      >
         <div
-          data-work-track
+          ref={trackRef}
           className="flex w-max gap-4 px-5 sm:gap-5 sm:px-8 lg:px-10"
         >
           {site.works.map((work, i) => (

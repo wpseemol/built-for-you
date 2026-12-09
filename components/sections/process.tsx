@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 export function ProcessSection() {
   return (
     <section id="process" className="bg-charcoal text-paper">
-      <div data-process-pin className="section-max section-pad flex min-h-[100svh] flex-col justify-center py-16">
+      <div className="section-max section-pad flex min-h-[100svh] flex-col justify-center py-16">
         <div data-reveal>
           <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
             Our process
@@ -14,12 +14,10 @@ export function ProcessSection() {
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-5 md:gap-3">
-          {site.process.map((item, i) => (
+          {site.process.map((item) => (
             <article
               key={item.step}
-              data-process-step
               className="border border-white/10 bg-white/[0.03] p-5"
-              style={{ opacity: i === 0 ? 1 : 0.35 }}
             >
               <p className="font-mono text-xs text-brand">{item.step}</p>
               <h3 className="mt-3 font-heading text-lg font-semibold tracking-tight">

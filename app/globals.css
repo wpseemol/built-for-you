@@ -206,4 +206,45 @@
       linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px);
   }
+
+  /* Class-based scroll reveals — avoid GSAP inline styles fighting React */
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+    transition:
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-reveal].is-inview {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal-item] {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-reveal-item].is-inview {
+    opacity: 1;
+    transform: none;
+  }
+  [data-line] {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-line].is-inview {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal-item],
+    [data-line] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 }
