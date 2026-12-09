@@ -10,76 +10,183 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    setReady(true);
-  }, []);
+  useEffect(() => setReady(true), []);
 
   useEffect(() => {
     if (!ready || !root.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-animate='fade-up']").forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          autoAlpha: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            toggleActions: "play none none none",
-            once: true,
-          },
+    mm.add("(min-width: 1px)", () => {
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+          gsap.from(el, {
+            y: 48,
+            autoAlpha: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              once: true,
+            },
+          });
         });
-      });
 
-      gsap.utils.toArray<HTMLElement>("[data-animate='stagger']").forEach((group) => {
-        const items = group.querySelectorAll<HTMLElement>("[data-animate-child]");
-        gsap.from(items, {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power2.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: group,
-            start: "top 82%",
-            toggleActions: "play none none none",
-            once: true,
-          },
+        gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
+          const kids = group.querySelectorAll<HTMLElement>("[data-reveal-item]");
+          gsap.from(kids, {
+            y: 40,
+            autoAlpha: 0,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power3.out",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: group,
+              start: "top 80%",
+              once: true,
+            },
+          });
         });
-      });
 
-      const track = root.current?.querySelector<HTMLElement>("[data-marquee-track]");
-      if (track) {
-        gsap.to(track, {
-          xPercent: -50,
-          ease: "none",
-          duration: 28,
-          repeat: -1,
+        gsap.utils.toArray<HTMLElement>("[data-line]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              transformOrigin: "left center",
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                end: "top 55%",
+                scrub: true,
+              },
+            }
+          );
         });
-      }
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        gsap.to(el, {
-          yPercent: Number(el.dataset.parallax) || -12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
+        const scrubTitle = root.current?.querySelector<HTMLElement>("[data-scrub-title]");
+        if (scrubTitle) {
+          gsap.fromTo(
+            scrubTitle,
+            { y: 60, opacity: 0.25 },
+            {
+              y: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: scrubTitle,
+                start: "top 90%",
+                end: "top 45%",
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        const workPin = root.current?.querySelector<HTMLElement>("[data-work-pin]");
+        const workTrack = root.current?.querySelector<HTMLElement>("[data-work-track]");
+        if (workPin && workTrack && window.innerWidth >= 900) {
+          const getScroll = () =>
+            Math.max(0, workTrack.scrollWidth - workPin.clientWidth);
+
+          gsap.to(workTrack, {
+            x: () => -getScroll(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: workPin,
+              start: "top top",
+              end: () => `+=${getScroll()}`,
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
+        const processPin = root.current?.querySelector<HTMLElement>("[data-process-pin]");
+        const processSteps = root.current?.querySelectorAll<HTMLElement>("[data-process-step]");
+        if (processPin && processSteps.length && window.innerWidth >= 900) {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: processPin,
+              start: "top top",
+              end: () => `+=${processSteps.length * 70}%`,
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+            },
+          });
+
+          processSteps.forEach((step, i) => {
+            if (i === 0) return;
+            tl.fromTo(
+              step,
+              { autoAlpha: 0.25, y: 28 },
+              { autoAlpha: 1, y: 0, duration: 1 },
+              i * 0.65
+            );
+            tl.to(
+              processSteps[i - 1],
+              { autoAlpha: 0.35, duration: 0.6 },
+              i * 0.65
+            );
+          });
+        }
+
+        const marquee = root.current?.querySelector<HTMLElement>("[data-marquee-track]");
+        if (marquee) {
+          gsap.to(marquee, {
+            xPercent: -50,
+            ease: "none",
+            duration: 22,
+            repeat: -1,
+          });
+        }
+
+        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+          gsap.to(el, {
+            yPercent: Number(el.dataset.parallax) || -15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
         });
-      });
-    }, root);
 
-    return () => ctx.revert();
+        const counterEls = root.current?.querySelectorAll<HTMLElement>("[data-count]");
+        counterEls?.forEach((el) => {
+          const target = Number(el.dataset.count || 0);
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.4,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              once: true,
+            },
+            onUpdate: () => {
+              el.textContent = Math.round(obj.val).toString();
+            },
+          });
+        });
+      }, root);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, [ready]);
 
   return (
