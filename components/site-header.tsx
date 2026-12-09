@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -19,16 +19,18 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link
-          href="/"
-          className="font-heading text-lg font-semibold tracking-tight text-foreground"
-        >
-          {site.name.toLowerCase()}
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <div className="section-max section-pad flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="group flex items-baseline gap-2">
+          <span className="font-heading text-[1.05rem] font-semibold tracking-tight">
+            {site.name}
+          </span>
+          <span className="hidden text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:inline">
+            {site.tagline}
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {site.nav.map((item) => (
             <a
               key={item.href}
@@ -40,29 +42,27 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button
-            nativeButton={false}
-            render={<a href="#contact" />}
+          <a
+            href="#contact"
             className={cn(
-              "hidden bg-brand text-brand-foreground hover:bg-brand/90 sm:inline-flex",
-              "h-9 rounded-md px-4 text-sm"
+              buttonVariants({ size: "sm" }),
+              "hidden h-9 rounded-sm bg-brand px-3.5 text-brand-foreground hover:bg-brand/90 sm:inline-flex"
             )}
           >
-            Contact Us
-          </Button>
-
+            Get a Quote
+          </a>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className="inline-flex size-7 items-center justify-center rounded-lg text-foreground hover:bg-muted md:hidden"
+              className="inline-flex size-8 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="size-4" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(100%,20rem)]">
+            <SheetContent side="right" className="w-[min(100%,18rem)]">
               <SheetHeader>
-                <SheetTitle className="font-heading text-left">
+                <SheetTitle className="text-left font-heading">
                   {site.name}
                 </SheetTitle>
               </SheetHeader>
@@ -72,7 +72,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-base text-foreground hover:bg-muted"
+                    className="rounded-sm px-3 py-2.5 text-base hover:bg-muted"
                   >
                     {item.label}
                   </a>
@@ -80,9 +80,9 @@ export function SiteHeader() {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="mt-3 rounded-md bg-brand px-3 py-2.5 text-center text-sm font-medium text-brand-foreground"
+                  className="mt-3 rounded-sm bg-brand px-3 py-2.5 text-center text-sm font-medium text-brand-foreground"
                 >
-                  Contact Us
+                  Get a Quote
                 </a>
               </nav>
             </SheetContent>

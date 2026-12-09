@@ -187,6 +187,7 @@ export const site = {
       name: "Starter",
       blurb: "Focused deliverables for a defined, limited scope.",
       fits: ["Single campaign kit", "Landing page", "Brand starter set"],
+      featured: false,
     },
     {
       name: "Growth",
@@ -198,6 +199,7 @@ export const site = {
       name: "Premium",
       blurb: "Large or multi-channel projects under one roof.",
       fits: ["Full rebrand", "App + API", "Integrated launch"],
+      featured: false,
     },
   ],
   testimonials: [

@@ -111,7 +111,9 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
         }
 
         const processPin = root.current?.querySelector<HTMLElement>("[data-process-pin]");
-        const processSteps = root.current?.querySelectorAll<HTMLElement>("[data-process-step]");
+        const processSteps = Array.from(
+          root.current?.querySelectorAll<HTMLElement>("[data-process-step]") ?? []
+        );
         if (processPin && processSteps.length && window.innerWidth >= 900) {
           const tl = gsap.timeline({
             scrollTrigger: {
@@ -126,17 +128,16 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
 
           processSteps.forEach((step, i) => {
             if (i === 0) return;
+            const prev = processSteps[i - 1];
             tl.fromTo(
               step,
               { autoAlpha: 0.25, y: 28 },
               { autoAlpha: 1, y: 0, duration: 1 },
               i * 0.65
             );
-            tl.to(
-              processSteps[i - 1],
-              { autoAlpha: 0.35, duration: 0.6 },
-              i * 0.65
-            );
+            if (prev) {
+              tl.to(prev, { autoAlpha: 0.35, duration: 0.6 }, i * 0.65);
+            }
           });
         }
 

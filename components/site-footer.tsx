@@ -2,27 +2,25 @@ import { site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
+    <footer className="border-t border-border bg-charcoal text-paper">
+      <div className="section-max section-pad grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="font-heading text-xl font-semibold tracking-tight">
+          <p className="font-heading text-2xl font-semibold tracking-tight">
             {site.name}
           </p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            {site.tagline}
+          <p className="mt-2 text-sm text-brand">{site.tagline}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/65">
+            {site.promise}
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+          <p className="text-[11px] tracking-[0.18em] text-paper/45 uppercase">
             Navigate
           </p>
           <ul className="mt-4 space-y-2.5">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="text-sm text-foreground/80 hover:text-foreground"
-                >
+                <a href={item.href} className="text-sm text-paper/80 hover:text-brand">
                   {item.label}
                 </a>
               </li>
@@ -30,23 +28,28 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+          <p className="text-[11px] tracking-[0.18em] text-paper/45 uppercase">
             Contact
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-foreground/80">
+          <ul className="mt-4 space-y-2.5 text-sm text-paper/80">
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-foreground">
+              <a href={`mailto:${site.email}`} className="hover:text-brand">
                 {site.email}
               </a>
             </li>
             <li>{site.phone}</li>
+            <li>
+              <a href={site.whatsapp} className="hover:text-brand">
+                WhatsApp
+              </a>
+            </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-border/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 {site.name}. All rights reserved.</p>
-          <p>Crafted for clarity — not for noise.</p>
+      <div className="border-t border-white/10">
+        <div className="section-max section-pad flex flex-col gap-2 py-5 text-xs text-paper/45 sm:flex-row sm:justify-between">
+          <p>© 2026 {site.name}. Creative digital agency.</p>
+          <p>Bangladesh · International</p>
         </div>
       </div>
     </footer>

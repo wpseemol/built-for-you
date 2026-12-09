@@ -4,32 +4,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function FaqSection() {
   return (
-    <section className="bg-surface py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div
-          data-animate="fade-up"
-          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-        >
-          <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Questions? We’ve got answers.
+    <section className="bg-background py-16 sm:py-20">
+      <div className="section-max section-pad">
+        <div data-reveal className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <h2 className="font-heading text-[clamp(1.8rem,3.5vw,2.6rem)] font-semibold">
+            Questions before you inquire?
           </h2>
-          <Button
-            nativeButton={false}
-            render={<a href="#contact" />}
-            className="h-10 w-fit rounded-md"
-          >
-            Contact us
-          </Button>
-        </div>
-        <div data-animate="fade-up" className="mt-10">
           <Accordion className="w-full border-t border-border">
             {site.faqs.map((item) => (
-              <AccordionItem key={item.q} value={item.q} className="border-border">
+              <AccordionItem key={item.q} value={item.q}>
                 <AccordionTrigger className="py-5 text-left text-base hover:no-underline">
                   {item.q}
                 </AccordionTrigger>

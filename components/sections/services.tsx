@@ -1,76 +1,50 @@
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="bg-ink py-20 text-background sm:py-28 dark:bg-[#0c0f16]"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div
-          data-animate="fade-up"
-          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-        >
-          <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.16em] text-brand uppercase">
-              Capabilities
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-              We deliver 360° solutions designed to drive growth.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-background/65">
-            Pick a lane or run the full stack — we keep the same standards for
-            craft and accountability either way.
+    <section id="services" className="bg-background py-20 sm:py-28">
+      <div className="section-max section-pad">
+        <div data-reveal className="max-w-2xl">
+          <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            Services
           </p>
+          <h2
+            data-scrub-title
+            className="mt-3 font-heading text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.05] font-semibold"
+          >
+            Seven ways we help brands grow.
+          </h2>
+          <div data-line className="lime-rule mt-6 h-1 w-24 origin-left" />
         </div>
 
-        <div data-animate="stagger" className="mt-12 space-y-4">
+        <div data-reveal-group className="mt-12 divide-y divide-border border-y border-border">
           {site.services.map((service, i) => (
             <article
-              key={service.title}
-              data-animate-child
-              className="grid gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 md:grid-cols-[1.1fr_0.9fr] md:items-center"
+              key={service.id}
+              data-reveal-item
+              className="group grid gap-4 py-7 md:grid-cols-[0.15fr_0.9fr_1.2fr] md:items-start md:gap-8 md:py-9"
             >
+              <p className="font-mono text-xs text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </p>
               <div>
-                <div className="flex items-baseline gap-3">
-                  <span className="font-heading text-sm text-brand">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-heading text-2xl font-semibold tracking-tight">
-                    {service.title}
-                  </h3>
-                </div>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-background/70">
-                  {service.description}
+                <h3 className="font-heading text-xl font-semibold tracking-tight transition-colors group-hover:text-[color:var(--brand)] md:text-2xl">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {service.summary}
                 </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {service.points.map((point) => (
-                    <li
-                      key={point}
-                      className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-background/80"
-                    >
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  nativeButton={false}
-                  render={<a href="#contact" />}
-                  variant="secondary"
-                  className="mt-6 h-10 rounded-md bg-background text-foreground hover:bg-background/90"
-                >
-                  Learn more
-                  <ArrowRight data-icon="inline-end" className="size-4" />
-                </Button>
               </div>
-              <div className="relative hidden aspect-[5/3] overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-brand/30 via-slate-700/40 to-transparent md:block">
-                <div className="absolute inset-0 opacity-30 grain" />
-                <div className="absolute right-6 bottom-6 left-6 h-16 rounded-lg border border-white/15 bg-white/10" />
-                <div className="absolute top-6 right-8 size-16 rounded-full border border-white/20 bg-brand/40" />
-              </div>
+              <ul className="flex flex-wrap gap-2 md:justify-end">
+                {service.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-sm border border-border bg-card px-2.5 py-1 text-xs text-foreground/80"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>

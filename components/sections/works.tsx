@@ -1,65 +1,48 @@
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 export function WorksSection() {
   return (
-    <section id="work" className="bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div
-          data-animate="fade-up"
-          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-        >
+    <section id="work" className="bg-charcoal text-paper">
+      <div className="section-max section-pad pt-20 sm:pt-24">
+        <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-medium tracking-[0.16em] text-brand uppercase">
-              Ideas brought to life
+            <p className="text-[11px] font-medium tracking-[0.2em] text-brand uppercase">
+              Featured work
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-              Our selected works
+            <h2 className="mt-3 font-heading text-[clamp(1.9rem,4.5vw,3.2rem)] font-semibold">
+              Portfolio that proves the craft.
             </h2>
           </div>
-          <Button
-            nativeButton={false}
-            render={<a href="#contact" />}
-            variant="outline"
-            className="h-10 w-fit rounded-md"
-          >
-            Explore our work
-            <ArrowUpRight data-icon="inline-end" className="size-4" />
-          </Button>
+          <p className="max-w-sm text-sm text-paper/55">
+            Design, video, branding, UI/UX, and API projects — scroll sideways on
+            desktop.
+          </p>
         </div>
+      </div>
 
+      <div data-work-pin className="relative mt-10 overflow-hidden pb-16 sm:pb-20">
         <div
-          data-animate="stagger"
-          className="mt-12 grid gap-5 md:grid-cols-2"
+          data-work-track
+          className="flex w-max gap-4 px-5 sm:gap-5 sm:px-8 lg:px-10"
         >
-          {site.works.map((work, index) => (
+          {site.works.map((work, i) => (
             <article
               key={work.title}
-              data-animate-child
-              className={`group overflow-hidden rounded-2xl border border-border bg-card ${
-                index === 0 ? "md:row-span-1" : ""
-              }`}
+              className={`relative h-[58vh] w-[min(78vw,420px)] shrink-0 overflow-hidden rounded-sm border border-white/10 ${work.tone}`}
             >
               <div
-                className={`relative aspect-[16/10] bg-gradient-to-br ${work.tone}`}
-              >
-                <div className="absolute inset-0 opacity-25 grain" />
-                <div className="absolute inset-6 rounded-xl border border-white/10 bg-white/5 backdrop-blur-[2px]" />
-                <span className="absolute top-5 left-5 rounded-md bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
-                  {work.tag}
-                </span>
-              </div>
-              <div className="space-y-2 p-5 sm:p-6">
-                <p className="text-xs tracking-wide text-muted-foreground uppercase">
+                data-parallax="-12"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(182,243,74,0.18),transparent_55%)]"
+              />
+              <div className="absolute inset-0 grid-noise opacity-30" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="font-mono text-[11px] tracking-wider text-brand uppercase">
+                  {String(i + 1).padStart(2, "0")} · {work.category}
+                </p>
+                <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight">
                   {work.title}
-                </p>
-                <h3 className="font-heading text-xl leading-snug font-semibold tracking-tight text-balance transition-colors group-hover:text-brand">
-                  {work.result}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {work.summary}
-                </p>
+                <p className="mt-2 text-sm text-paper/60">{work.result}</p>
               </div>
             </article>
           ))}
