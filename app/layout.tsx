@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${serif.variable} ${mono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <ScrollProvider>
             <SiteHeader />
             <main className="flex-1">{children}</main>

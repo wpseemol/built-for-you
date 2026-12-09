@@ -1,3 +1,35 @@
+export const images = {
+  logo: "/images/imgi_1_logo.7d9ceb57.svg",
+  clutch: "/images/imgi_108_Clutch-1.png",
+  trustpilot: "/images/imgi_105_Trustpilot_Logo_2022-1.png",
+  heroVisual: "/images/imgi_144_Ui-Ux-Design.png",
+  avatars: [
+    "/images/imgi_123_5.jpeg",
+    "/images/imgi_125_4.jpeg",
+    "/images/imgi_127_3.jpeg",
+  ],
+  services: {
+    digitalMarketing: "/images/imgi_148_Digital-Marketing.png",
+    graphicDesign: "/images/imgi_147_Branding-And-Communnication.png",
+    video: "/images/imgi_146_ai-solutions.jpeg",
+    uiux: "/images/imgi_144_Ui-Ux-Design.png",
+    branding: "/images/imgi_147_Branding-And-Communnication.png",
+    mobile: "/images/imgi_143_Web-Developement-1.png",
+    api: "/images/imgi_145_SEO.png",
+  },
+  groupIcons: {
+    create: "/images/imgi_147_Branding-And-Communnication.png",
+    build: "/images/imgi_143_Web-Developement-1.png",
+    grow: "/images/imgi_148_Digital-Marketing.png",
+  },
+  /** Notionhive-style circular category marks from public/images */
+  megaMarks: {
+    create: "/images/imgi_10_Frame-55.svg",
+    build: "/images/imgi_12_Frame-56.svg",
+    grow: "/images/imgi_15_Frame-57.svg",
+  },
+} as const;
+
 export const site = {
   name: "Built for You",
   tagline: "Design. Create. Grow.",
@@ -6,6 +38,7 @@ export const site = {
   email: "hello@builtforyou.agency",
   phone: "+880 1700-000000",
   whatsapp: "https://wa.me/8801700000000",
+  markets: "Bangladesh & International",
   nav: [
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
@@ -24,6 +57,7 @@ export const site = {
       title: "Digital Marketing",
       summary:
         "Campaigns and content systems that turn attention into pipeline.",
+      image: images.services.digitalMarketing,
       items: [
         "Social Media Marketing",
         "Content Strategy",
@@ -36,6 +70,7 @@ export const site = {
       id: "graphic-design",
       title: "Graphic Design",
       summary: "Visual assets built for ads, shelves, feeds, and launches.",
+      image: images.services.graphicDesign,
       items: [
         "Social Media Posts",
         "Ad Banners & Posters",
@@ -48,6 +83,7 @@ export const site = {
       id: "video",
       title: "Video Production & Editing",
       summary: "Short-form and promotional video that sells the story fast.",
+      image: images.services.video,
       items: [
         "Promotional Videos",
         "Reels & Shorts",
@@ -60,6 +96,7 @@ export const site = {
       id: "uiux",
       title: "UI/UX Design",
       summary: "Interfaces and systems for websites, apps, and SaaS products.",
+      image: images.services.uiux,
       items: [
         "Website & Landing Pages",
         "Mobile App UI",
@@ -72,6 +109,7 @@ export const site = {
       id: "branding",
       title: "Branding & Brand Identity",
       summary: "Identity systems that stay coherent from logo to packaging.",
+      image: images.services.branding,
       items: [
         "Logo Design",
         "Brand Guidelines",
@@ -84,6 +122,7 @@ export const site = {
       id: "mobile",
       title: "Mobile App Development",
       summary: "iOS, Android, and cross-platform apps with lasting support.",
+      image: images.services.mobile,
       items: [
         "iOS & Android Apps",
         "Flutter & React Native",
@@ -96,6 +135,7 @@ export const site = {
       id: "api",
       title: "API Development & Integration",
       summary: "Custom APIs, payments, CRM sync, and automation that holds up.",
+      image: images.services.api,
       items: [
         "Custom API Development",
         "Third-Party Integrations",
@@ -105,6 +145,44 @@ export const site = {
       ],
     },
   ],
+  /** Notionhive-style mega menu groups — content from the Built for You plan */
+  megaMenu: [
+    {
+      id: "create",
+      title: "Create",
+      description: "Brand, design, and video that people remember.",
+      icon: images.megaMarks.create,
+      links: [
+        { id: "graphic-design", label: "Graphic Design" },
+        { id: "video", label: "Video Production & Editing" },
+        { id: "branding", label: "Branding & Brand Identity" },
+      ],
+    },
+    {
+      id: "build",
+      title: "Build",
+      description: "Digital products, apps, and integrations.",
+      icon: images.megaMarks.build,
+      links: [
+        { id: "uiux", label: "UI/UX Design" },
+        { id: "mobile", label: "Mobile App Development" },
+        { id: "api", label: "API Development & Integration" },
+      ],
+    },
+    {
+      id: "grow",
+      title: "Grow",
+      description: "Visibility across social, search, and paid channels.",
+      icon: images.megaMarks.grow,
+      links: [
+        { id: "digital-marketing", label: "Digital Marketing" },
+        { id: "digital-marketing", label: "Social Media Marketing" },
+        { id: "digital-marketing", label: "SEO & Marketing Strategy" },
+        { id: "digital-marketing", label: "Campaign Management" },
+      ],
+    },
+  ],
+
   works: [
     {
       title: "Northline Retail",

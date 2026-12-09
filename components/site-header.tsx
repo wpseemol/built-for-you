@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -11,84 +11,190 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ServicesMegaMenu } from "@/components/services-mega-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openServices = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServices = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 120);
+  };
+
+  const closeServices = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setServicesOpen(false);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeServices();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      const header = document.querySelector("header");
+      if (header && target && !header.contains(target)) closeServices();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
-      <div className="section-max section-pad flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-baseline gap-2">
-          <span className="font-heading text-[1.05rem] font-semibold tracking-tight">
-            {site.name}
-          </span>
-          <span className="hidden text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:inline">
-            {site.tagline}
+    <header
+      className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-black/90"
+      onMouseLeave={scheduleCloseServices}
+    >
+      <div className="relative mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+        <Link
+          href="/"
+          className="inline-flex items-center border border-foreground px-2.5 py-1.5"
+          onMouseEnter={closeServices}
+        >
+          <span className="font-heading text-[15px] font-semibold tracking-tight lowercase">
+            built for you
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {site.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+          <button
+            type="button"
+            className={cn(
+              "inline-flex items-center gap-1 text-[14px] transition-colors",
+              servicesOpen
+                ? "text-[#2f6bff]"
+                : "text-foreground/80 hover:text-foreground"
+            )}
+            aria-expanded={servicesOpen}
+            aria-controls="services-mega-menu"
+            onMouseEnter={openServices}
+            onClick={openServices}
+          >
+            Services
+            <ChevronDown
+              className={cn(
+                "size-3.5 transition-transform",
+                servicesOpen && "rotate-180"
+              )}
+            />
+          </button>
+          {site.nav
+            .filter((item) => item.label !== "Services")
+            .map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-[14px] text-foreground/80 transition-colors hover:text-foreground"
+                onMouseEnter={closeServices}
+              >
+                {item.label}
+              </a>
+            ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <a
             href="#contact"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "hidden h-9 rounded-sm bg-brand px-3.5 text-brand-foreground hover:bg-brand/90 sm:inline-flex"
+              "hidden h-10 rounded-full bg-[#2f6bff] px-5 text-[13px] font-medium text-white hover:bg-[#2f6bff]/90 sm:inline-flex"
             )}
           >
-            Get a Quote
+            Contact Us
           </a>
+
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className="inline-flex size-8 items-center justify-center rounded-sm hover:bg-muted lg:hidden"
+              className="inline-flex size-9 items-center justify-center rounded-md hover:bg-muted lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="size-4" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(100%,18rem)]">
+            <SheetContent
+              side="right"
+              className="w-[min(100%,22rem)] overflow-y-auto"
+            >
               <SheetHeader>
-                <SheetTitle className="text-left font-heading">
-                  {site.name}
+                <SheetTitle className="text-left font-heading lowercase">
+                  built for you
                 </SheetTitle>
               </SheetHeader>
-              <nav className="mt-6 flex flex-col gap-1 px-4">
-                {site.nav.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-sm px-3 py-2.5 text-base hover:bg-muted"
-                  >
-                    {item.label}
-                  </a>
+              <div className="mt-4 px-2 pb-8">
+                <p className="px-2 pb-2 text-xs tracking-wider text-muted-foreground uppercase">
+                  Services
+                </p>
+                {site.megaMenu.map((group) => (
+                  <div key={group.id} className="mb-4">
+                    <p className="px-2 py-1 text-sm font-semibold">{group.title}</p>
+                    {group.links.map((link) => (
+                      <a
+                        key={`${group.id}-${link.label}`}
+                        href={`#${link.id}`}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-muted"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
                 ))}
+                <div className="my-3 h-px bg-border" />
+                {site.nav
+                  .filter((item) => item.label !== "Services")
+                  .map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-md px-3 py-2.5 text-base hover:bg-muted"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="mt-3 rounded-sm bg-brand px-3 py-2.5 text-center text-sm font-medium text-brand-foreground"
+                  className="mt-4 block rounded-full bg-[#2f6bff] px-3 py-2.5 text-center text-sm font-medium text-white"
                 >
-                  Get a Quote
+                  Contact Us
                 </a>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
       </div>
+
+      {servicesOpen ? (
+        <div
+          id="services-mega-menu"
+          data-mega
+          className="absolute inset-x-0 top-full z-50 hidden lg:block"
+          onMouseEnter={openServices}
+        >
+          <ServicesMegaMenu onNavigate={closeServices} />
+        </div>
+      ) : null}
     </header>
   );
 }

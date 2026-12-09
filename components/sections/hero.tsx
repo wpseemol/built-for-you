@@ -1,80 +1,152 @@
+"use client";
+
+import Image from "next/image";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
 import { buttonVariants } from "@/components/ui/button";
-import { site } from "@/lib/site";
+import { images, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const HEADLINE_LINES = ["We Make Brands", "Impossible to Ignore."];
-
 export function HeroSection() {
+  const root = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tween: gsap.core.Tween | undefined;
+    const id = requestAnimationFrame(() => {
+      tween = gsap.from("[data-hero-copy] > *", {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+      gsap.to("[data-hero-float]", {
+        y: -10,
+        duration: 3.2,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+      });
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      tween?.kill();
+      gsap.set("[data-hero-copy] > *", { clearProps: "all" });
+    };
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-charcoal text-paper">
-      <div className="pointer-events-none absolute inset-0 grid-noise opacity-40" />
-      <div className="pointer-events-none absolute top-0 right-0 h-[42vh] w-[42vw] bg-[radial-gradient(circle_at_center,rgba(182,243,74,0.16),transparent_68%)]" />
-
-      <div className="section-max section-pad relative flex min-h-[calc(100svh-4rem)] flex-col justify-between py-16 sm:py-20">
-        <div>
-          <p className="hero-fade text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-            Creative Digital Agency
-          </p>
-
-          <h1 className="mt-6 max-w-5xl text-[clamp(2.6rem,8vw,6.4rem)] leading-[0.92] font-semibold tracking-[-0.04em]">
-            {HEADLINE_LINES.map((line, i) => (
-              <span key={line} className="block overflow-hidden py-[0.04em]">
-                <span
-                  className="hero-line block"
-                  style={{ animationDelay: `${0.08 + i * 0.12}s` }}
-                >
-                  {line}
-                </span>
-              </span>
-            ))}
+    <section
+      ref={root}
+      className="relative overflow-hidden bg-white dark:bg-black"
+    >
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-16 lg:pb-24">
+        <div data-hero-copy className="max-w-[640px]">
+          <h1 className="font-heading text-[clamp(2.15rem,4.6vw,3.65rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-foreground">
+            {site.hero.headline}
           </h1>
 
-          <p className="hero-fade mt-8 max-w-xl text-base leading-relaxed text-paper/65 sm:text-lg [animation-delay:0.55s]">
-            {site.hero.support}
+          <p className="mt-5 max-w-[500px] text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            {site.name} is a creative digital agency blending design, video,
+            marketing, and technology to help brands grow —{" "}
+            <span className="text-foreground/80">{site.tagline}</span>
           </p>
 
-          <div className="hero-fade mt-10 flex flex-wrap gap-3 [animation-delay:0.68s]">
-            <a
-              href="#services"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 rounded-sm bg-brand px-5 text-brand-foreground hover:bg-brand/90"
-              )}
-            >
-              Explore Services
-            </a>
-            <a
-              href="#work"
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                "h-11 rounded-sm border-paper/25 bg-transparent px-5 text-paper hover:bg-paper/5"
-              )}
-            >
-              View Portfolio
-            </a>
+          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
             <a
               href="#contact"
               className={cn(
-                buttonVariants({ size: "lg", variant: "ghost" }),
-                "h-11 rounded-sm px-5 text-paper/80 hover:bg-paper/5 hover:text-paper"
+                buttonVariants({ size: "lg" }),
+                "h-12 rounded-full bg-foreground px-6 text-[14px] text-background hover:bg-foreground/90"
               )}
+            >
+              Schedule a Call With Us
+            </a>
+
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-2">
+                {images.avatars.map((src) => (
+                  <span
+                    key={src}
+                    className="relative size-9 overflow-hidden rounded-full border-2 border-white dark:border-background"
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="36px"
+                    />
+                  </span>
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={images.clutch}
+                    alt="Clutch"
+                    width={54}
+                    height={18}
+                    className="h-4 w-auto object-contain"
+                  />
+                  <span className="text-sm font-semibold text-foreground">
+                    4.9 Rated
+                  </span>
+                  <span className="flex gap-0.5 text-[#e11d48]" aria-hidden>
+                    {"★★★★★".split("").map((star, i) => (
+                      <span key={i} className="text-[11px] leading-none">
+                        {star}
+                      </span>
+                    ))}
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Trusted by growing brands
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="#services"
+              className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Explore Services
+            </a>
+            <span className="text-muted-foreground">·</span>
+            <a
+              href="#work"
+              className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              View Portfolio
+            </a>
+            <span className="text-muted-foreground">·</span>
+            <a
+              href="#contact"
+              className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
             >
               Get a Quote
             </a>
           </div>
         </div>
 
-        <div className="hero-fade mt-16 flex flex-col gap-4 border-t border-paper/15 pt-6 [animation-delay:0.82s] sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-sm text-sm text-paper/50">
-            Fixed packages for clear scopes. Custom quotes for complex builds —
-            including API & automation.
-          </p>
-          <p
-            className="text-2xl text-brand italic sm:text-3xl"
-            style={{ fontFamily: "var(--font-serif), ui-serif, Georgia, serif" }}
+        <div className="relative lg:justify-self-end lg:w-full lg:max-w-[540px]">
+          <div
+            data-hero-float
+            className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] bg-[#eef2f8] dark:bg-[#151710]"
           >
-            {site.tagline}
-          </p>
+            <Image
+              src={images.heroVisual}
+              alt="UI/UX design work by Built for You"
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 90vw, 540px"
+            />
+          </div>
         </div>
       </div>
     </section>
