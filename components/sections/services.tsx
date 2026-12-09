@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Brush,
+  ChevronDown,
+  ChevronUp,
   Clapperboard,
   Code2,
   Megaphone,
@@ -94,6 +96,8 @@ function TypeChars({
 
 export function ServicesSection() {
   const [index, setIndex] = useState(0);
+  const [canUp, setCanUp] = useState(false);
+  const [canDown, setCanDown] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -104,6 +108,20 @@ export function ServicesSection() {
 
   const current = site.services[index] ?? site.services[0];
   const Icon = serviceIcons[current?.id ?? ""] ?? Megaphone;
+
+  const syncListOverflow = () => {
+    const el = listRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    setCanUp(el.scrollTop > 2);
+    setCanDown(el.scrollTop < max - 2);
+  };
+
+  const scrollListBy = (dir: -1 | 1) => {
+    const el = listRef.current;
+    if (!el) return;
+    el.scrollBy({ top: dir * 88, behavior: "smooth" });
+  };
 
   const goTo = (next: number, syncScroll = false) => {
     const clamped = Math.max(0, Math.min(site.services.length - 1, next));
@@ -153,6 +171,21 @@ export function ServicesSection() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    syncListOverflow();
+    el.addEventListener("scroll", syncListOverflow, { passive: true });
+    const ro = new ResizeObserver(syncListOverflow);
+    ro.observe(el);
+    window.addEventListener("resize", syncListOverflow);
+    return () => {
+      el.removeEventListener("scroll", syncListOverflow);
+      ro.disconnect();
+      window.removeEventListener("resize", syncListOverflow);
+    };
+  }, []);
+
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const image = imageRef.current;
@@ -194,6 +227,7 @@ export function ServicesSection() {
       `[data-service-id="${current?.id}"]`
     );
     activeRow?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    requestAnimationFrame(syncListOverflow);
 
     return () => {
       tween.kill();
@@ -210,7 +244,9 @@ export function ServicesSection() {
       <div
         ref={pinRef}
         className="mx-auto flex h-svh w-full max-w-300 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8"
-        style={{ paddingTop: "max(1.25rem, var(--header-offset, 0px))" }}
+        style={{
+          paddingTop: "max(1.25rem, var(--header-offset, 0.75rem))",
+        }}
       >
         <div data-reveal className="max-w-2xl shrink-0">
           <p className="text-xs font-medium tracking-[0.2em] text-foreground/65 uppercase dark:text-brand">
@@ -226,40 +262,66 @@ export function ServicesSection() {
         </div>
 
         <div className="mt-6 grid min-h-0 flex-1 items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
-          <div
-            ref={listRef}
-            className="divide-y divide-border border-y border-border max-lg:max-h-none lg:max-h-[min(58vh,480px)] lg:overflow-y-auto lg:pr-2"
-          >
-            {site.services.map((service, i) => (
+          <div className="relative min-h-0">
+            {canUp ? (
               <button
-                key={service.id}
-                id={service.id}
                 type="button"
-                data-service-id={service.id}
-                onClick={() => goTo(i, true)}
-                onMouseEnter={() => {
-                  if (window.innerWidth < 1024) goTo(i);
-                }}
-                className={cn(
-                  "flex w-full items-start gap-4 border-l-2 py-5 pl-3 text-left transition-colors",
-                  index === i
-                    ? "border-brand text-foreground"
-                    : "border-transparent text-foreground/70 hover:text-foreground"
-                )}
+                aria-label="Scroll services up"
+                onClick={() => scrollListBy(-1)}
+                className="absolute top-0 right-0 z-10 hidden size-8 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition hover:bg-secondary lg:inline-flex"
               >
-                <span
+                <ChevronUp className="size-4" />
+              </button>
+            ) : null}
+
+            <div
+              ref={listRef}
+              className="no-scrollbar divide-y divide-border border-y border-border max-lg:max-h-none lg:max-h-[min(52vh,440px)] lg:overflow-y-auto lg:pr-1"
+            >
+              {site.services.map((service, i) => (
+                <button
+                  key={service.id}
+                  id={service.id}
+                  type="button"
+                  data-service-id={service.id}
+                  onClick={() => goTo(i, true)}
+                  onMouseEnter={() => {
+                    if (window.innerWidth < 1024) goTo(i);
+                  }}
                   className={cn(
-                    "pt-1 font-mono text-xs",
-                    index === i ? "text-foreground/70" : "text-muted-foreground"
+                    "flex w-full items-start gap-4 border-l-2 py-5 pl-3 text-left transition-colors",
+                    index === i
+                      ? "border-brand text-foreground"
+                      : "border-transparent text-foreground/70 hover:text-foreground"
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="block font-heading text-xl font-semibold tracking-tight text-inherit md:text-2xl">
-                  {service.title}
-                </span>
+                  <span
+                    className={cn(
+                      "pt-1 font-mono text-xs",
+                      index === i
+                        ? "text-foreground/70"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="block font-heading text-xl font-semibold tracking-tight text-inherit md:text-2xl">
+                    {service.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {canDown ? (
+              <button
+                type="button"
+                aria-label="Scroll services down"
+                onClick={() => scrollListBy(1)}
+                className="absolute right-0 bottom-0 z-10 hidden size-8 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition hover:bg-secondary lg:inline-flex"
+              >
+                <ChevronDown className="size-4" />
               </button>
-            ))}
+            ) : null}
           </div>
 
           {current ? (

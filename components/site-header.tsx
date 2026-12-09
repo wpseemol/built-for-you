@@ -48,9 +48,10 @@ export function SiteHeader() {
     lastY.current = window.scrollY;
 
     const setHeaderOffset = (isHidden: boolean) => {
+      // Header is h-18 (4.5rem) + breathing room so services never sits under it
       document.documentElement.style.setProperty(
         "--header-offset",
-        isHidden ? "0px" : "4.5rem"
+        isHidden ? "0.75rem" : "6rem"
       );
     };
     setHeaderOffset(false);
